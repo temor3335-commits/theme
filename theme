@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yoga Shop</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  .font-heading { font-family: 'Cormorant Garamond', serif; }
+  .font-body { font-family: 'Outfit', sans-serif; }
+  .product-card:hover .product-img { transform: scale(1.05); }
+  .product-img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+  .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s ease forwards; }
+  .fade-up:nth-child(2) { animation-delay: 0.15s; }
+  .fade-up:nth-child(3) { animation-delay: 0.3s; }
+  .fade-up:nth-child(4) { animation-delay: 0.45s; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .float-anim { animation: float 4s ease-in-out infinite; }
+  .hero-pattern {
+    background-image: radial-gradient(circle at 20% 50%, rgba(196,164,132,0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(196,164,132,0.1) 0%, transparent 40%);
+  }
+  .marquee { overflow: hidden; white-space: nowrap; }
+  .marquee-inner { display: inline-block; animation: marquee 20s linear infinite; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+  .btn-primary { transition: all 0.3s ease; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body overflow-auto w-full" id="app-body"><!-- Nav -->
+  <nav id="navbar" class="sticky top-0 z-50 backdrop-blur-md border-b" style="background: rgba(250,247,242,0.9); border-color: #e8ddd0;">
+   <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"><a href="#" class="font-heading text-2xl font-semibold tracking-wide" id="nav-shop-name" style="color: #2d2a26;">Sūrya Studio</a>
+    <div class="hidden md:flex items-center gap-8"><a href="#products" class="text-sm font-light tracking-widest uppercase hover:opacity-70 transition" style="color: #2d2a26;">Shop</a> <a href="#categories" class="text-sm font-light tracking-widest uppercase hover:opacity-70 transition" style="color: #2d2a26;">Collections</a> <a href="#about" class="text-sm font-light tracking-widest uppercase hover:opacity-70 transition" style="color: #2d2a26;">About</a>
+    </div>
+    <div class="flex items-center gap-4"><button class="relative p-2 hover:opacity-70 transition" style="color: #2d2a26;" onclick="toggleCart()"> <i data-lucide="shopping-bag" style="width:22px;height:22px;"></i> <span id="cart-count" class="absolute -top-1 -right-1 w-5 h-5 rounded-full text-xs flex items-center justify-center text-white" style="background:#c4a484; display:none;">0</span> </button> <button class="md:hidden p-2" style="color: #2d2a26;" onclick="toggleMobileMenu()"> <i data-lucide="menu" style="width:22px;height:22px;"></i> </button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-3"><a href="#products" class="block text-sm tracking-widest uppercase" style="color: #2d2a26;">Shop</a> <a href="#categories" class="block text-sm tracking-widest uppercase" style="color: #2d2a26;">Collections</a> <a href="#about" class="block text-sm tracking-widest uppercase" style="color: #2d2a26;">About</a>
+   </div>
+  </nav><!-- Hero -->
+  <section class="hero-pattern relative overflow-hidden" style="background-color: #faf7f2;">
+   <div class="max-w-7xl mx-auto px-6 py-20 md:py-32 flex flex-col md:flex-row items-center gap-12">
+    <div class="flex-1 space-y-6 fade-up">
+     <p class="text-xs tracking-[0.3em] uppercase font-light" style="color: #c4a484;">Mindful Living Essentials</p>
+     <h1 id="hero-heading" class="font-heading text-5xl md:text-7xl font-light leading-tight" style="color: #2d2a26;">Elevate Your<br>
+      Practice</h1>
+     <p id="hero-subtext" class="text-base font-light leading-relaxed max-w-md" style="color: #7a756d;">Curated yoga essentials crafted from sustainable materials — designed for flow, built to last.</p><a href="#products" id="cta-button" class="btn-primary inline-block px-10 py-4 text-sm tracking-widest uppercase text-white rounded-full" style="background: #2d2a26;">Shop Now</a>
+    </div>
+    <div class="flex-1 flex justify-center float-anim">
+     <svg viewbox="0 0 400 400" width="360" height="360" class="drop-shadow-2xl"><circle cx="200" cy="200" r="180" fill="#e8ddd0" opacity="0.4" /> <circle cx="200" cy="200" r="130" fill="#c4a484" opacity="0.25" /> <!-- Lotus --> <g transform="translate(200,200)">
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.7" transform="rotate(0)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.6" transform="rotate(36)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.5" transform="rotate(72)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.5" transform="rotate(-36)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.6" transform="rotate(-72)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.5" transform="rotate(108)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.5" transform="rotate(-108)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.4" transform="rotate(144)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.4" transform="rotate(-144)" />
+       <ellipse cx="0" cy="-20" rx="25" ry="55" fill="#c4a484" opacity="0.35" transform="rotate(180)" />
+       <circle cx="0" cy="0" r="18" fill="#faf7f2" />
+       <circle cx="0" cy="0" r="8" fill="#c4a484" opacity="0.6" />
+      </g>
+     </svg>
+    </div>
+   </div>
+  </section><!-- Marquee Banner -->
+  <div class="marquee py-3 border-y" style="background: #2d2a26; border-color: #2d2a26;">
+   <div class="marquee-inner"><span class="text-xs tracking-[0.35em] uppercase mx-8" style="color: #c4a484;">✦ Free Shipping Over $75 ✦ Eco-Friendly Materials ✦ 30-Day Returns ✦ Handcrafted With Love ✦ Free Shipping Over $75 ✦ Eco-Friendly Materials ✦ 30-Day Returns ✦ Handcrafted With Love ✦ Free Shipping Over $75 ✦ Eco-Friendly Materials ✦ 30-Day Returns ✦ Handcrafted With Love ✦</span>
+   </div>
+  </div><!-- Categories -->
+  <section id="categories" class="py-20" style="background-color: #faf7f2;">
+   <div class="max-w-7xl mx-auto px-6">
+    <p class="text-xs tracking-[0.3em] uppercase text-center font-light mb-3" style="color: #c4a484;">Browse</p>
+    <h2 class="font-heading text-4xl md:text-5xl text-center font-light mb-14" style="color: #2d2a26;">Collections</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+     <div class="group relative rounded-2xl overflow-hidden cursor-pointer fade-up" style="background: #e8ddd0; aspect-ratio: 4/5;">
+      <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+       <svg width="60" height="60" viewbox="0 0 60 60" class="mb-4 opacity-60">
+        <rect x="5" y="10" width="50" height="4" rx="2" fill="#2d2a26" /><rect x="5" y="46" width="50" height="4" rx="2" fill="#2d2a26" /><circle cx="30" cy="30" r="12" stroke="#2d2a26" stroke-width="2.5" fill="none" />
+       </svg>
+       <h3 class="font-heading text-2xl mb-2" style="color: #2d2a26;">Yoga Mats</h3>
+       <p class="text-sm font-light" style="color: #7a756d;">Premium grip &amp; comfort</p>
+      </div>
+     </div>
+     <div class="group relative rounded-2xl overflow-hidden cursor-pointer fade-up" style="background: #d4c5b3; aspect-ratio: 4/5;">
+      <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+       <svg width="60" height="60" viewbox="0 0 60 60" class="mb-4 opacity-60">
+        <path d="M15 45 Q30 10 45 45" stroke="#2d2a26" stroke-width="2.5" fill="none" /><line x1="30" y1="20" x2="30" y2="50" stroke="#2d2a26" stroke-width="2" />
+       </svg>
+       <h3 class="font-heading text-2xl mb-2" style="color: #2d2a26;">Apparel</h3>
+       <p class="text-sm font-light" style="color: #7a756d;">Move with ease</p>
+      </div>
+     </div>
+     <div class="group relative rounded-2xl overflow-hidden cursor-pointer fade-up" style="background: #c4a484; aspect-ratio: 4/5;">
+      <div class="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+       <svg width="60" height="60" viewbox="0 0 60 60" class="mb-4 opacity-70">
+        <circle cx="30" cy="25" r="14" stroke="#faf7f2" stroke-width="2.5" fill="none" /><rect x="22" y="38" width="16" height="12" rx="3" stroke="#faf7f2" stroke-width="2" fill="none" />
+       </svg>
+       <h3 class="font-heading text-2xl mb-2" style="color: #faf7f2;">Accessories</h3>
+       <p class="text-sm font-light" style="color: rgba(250,247,242,0.8);">Complete your kit</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Products -->
+  <section id="products" class="py-20" style="background-color: #f3ede4;">
+   <div class="max-w-7xl mx-auto px-6">
+    <p class="text-xs tracking-[0.3em] uppercase text-center font-light mb-3" style="color: #c4a484;">Curated For You</p>
+    <h2 class="font-heading text-4xl md:text-5xl text-center font-light mb-14" style="color: #2d2a26;">Best Sellers</h2>
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    </div>
+   </div>
+  </section><!-- About / Values -->
+  <section id="about" class="py-20" style="background-color: #faf7f2;">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-3xl mx-auto text-center space-y-6 mb-16">
+     <p class="text-xs tracking-[0.3em] uppercase font-light" style="color: #c4a484;">Our Philosophy</p>
+     <h2 class="font-heading text-4xl md:text-5xl font-light" style="color: #2d2a26;">Rooted in Intention</h2>
+     <p class="text-base font-light leading-relaxed" style="color: #7a756d;">Every product we offer is thoughtfully sourced with respect for the earth and the practitioners who use them. Our commitment to sustainability isn't a trend — it's a practice.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div class="text-center space-y-4 fade-up">
+      <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style="background: #e8ddd0;"><i data-lucide="leaf" style="width:28px;height:28px;color:#2d2a26;"></i>
+      </div>
+      <h3 class="font-heading text-xl" style="color: #2d2a26;">Sustainable</h3>
+      <p class="text-sm font-light" style="color: #7a756d;">Eco-friendly materials and ethical sourcing from start to finish.</p>
+     </div>
+     <div class="text-center space-y-4 fade-up">
+      <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style="background: #e8ddd0;"><i data-lucide="heart" style="width:28px;height:28px;color:#2d2a26;"></i>
+      </div>
+      <h3 class="font-heading text-xl" style="color: #2d2a26;">Handpicked</h3>
+      <p class="text-sm font-light" style="color: #7a756d;">Each item tested and curated by experienced yoga practitioners.</p>
+     </div>
+     <div class="text-center space-y-4 fade-up">
+      <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto" style="background: #e8ddd0;"><i data-lucide="truck" style="width:28px;height:28px;color:#2d2a26;"></i>
+      </div>
+      <h3 class="font-heading text-xl" style="color: #2d2a26;">Fast Shipping</h3>
+      <p class="text-sm font-light" style="color: #7a756d;">Direct-to-door delivery in 3–5 business days, worldwide.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Newsletter -->
+  <section class="py-16" style="background: #2d2a26;">
+   <div class="max-w-2xl mx-auto px-6 text-center space-y-6">
+    <h2 class="font-heading text-3xl md:text-4xl font-light" style="color: #faf7f2;">Join the Practice</h2>
+    <p class="text-sm font-light" style="color: #c4a484;">Get 10% off your first order and stay in the flow with new arrivals and mindful inspiration.</p>
+    <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto"><input type="email" placeholder="your@email.com" required class="flex-1 px-5 py-3 rounded-full text-sm font-light border-0 outline-none" style="background: rgba(250,247,242,0.1); color: #faf7f2;" onfocus="this.style.background='rgba(250,247,242,0.15)'" onblur="this.style.background='rgba(250,247,242,0.1)'"> <button type="submit" class="btn-primary px-8 py-3 rounded-full text-sm tracking-widest uppercase" style="background: #c4a484; color: #2d2a26;">Subscribe</button>
+    </form>
+    <p id="subscribe-msg" class="text-sm hidden" style="color: #c4a484;"></p>
+   </div>
+  </section><!-- Footer -->
+  <footer class="py-12 border-t" style="background-color: #faf7f2; border-color: #e8ddd0;">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+     <div class="space-y-3">
+      <h3 id="footer-shop-name" class="font-heading text-xl font-semibold" style="color: #2d2a26;">Sūrya Studio</h3>
+      <p class="text-sm font-light" style="color: #7a756d;">Mindful essentials for your yoga journey.</p>
+     </div>
+     <div class="space-y-3">
+      <h4 class="text-xs tracking-[0.2em] uppercase" style="color: #c4a484;">Shop</h4>
+      <ul class="space-y-2 text-sm font-light" style="color: #7a756d;">
+       <li><a href="#" class="hover:opacity-70 transition">Yoga Mats</a></li>
+       <li><a href="#" class="hover:opacity-70 transition">Apparel</a></li>
+       <li><a href="#" class="hover:opacity-70 transition">Accessories</a></li>
+       <li><a href="#" class="hover:opacity-70 transition">Bundles</a></li>
+      </ul>
+     </div>
+     <div class="space-y-3">
+      <h4 class="text-xs tracking-[0.2em] uppercase" style="color: #c4a484;">Info</h4>
+      <ul class="space-y-2 text-sm font-light" style="color: #7a756d;">
+       <li><a href="#" class="hover:opacity-70 transition">About</a></li>
+       <li><a href="#" class="hover:opacity-70 transition">Shipping</a></li>
+       <li><a href="#" class="hover:opacity-70 transition">Returns</a></li>
+       <li><a href="#" class="hover:opacity-70 transition">Contact</a></li>
+      </ul>
+     </div>
+     <div class="space-y-3">
+      <h4 class="text-xs tracking-[0.2em] uppercase" style="color: #c4a484;">Follow</h4>
+      <div class="flex gap-3"><a href="#" class="w-10 h-10 rounded-full flex items-center justify-center hover:opacity-70 transition" style="background: #e8ddd0;"><i data-lucide="instagram" style="width:18px;height:18px;color:#2d2a26;"></i></a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center hover:opacity-70 transition" style="background: #e8ddd0;"><i data-lucide="facebook" style="width:18px;height:18px;color:#2d2a26;"></i></a> <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center hover:opacity-70 transition" style="background: #e8ddd0;"><i data-lucide="twitter" style="width:18px;height:18px;color:#2d2a26;"></i></a>
+      </div>
+     </div>
+    </div>
+    <div class="border-t pt-6 text-center" style="border-color: #e8ddd0;">
+     <p class="text-xs font-light" style="color: #7a756d;">© 2025 Sūrya Studio. All rights reserved. This is a demo storefront.</p>
+    </div>
+   </div>
+  </footer><!-- Cart Drawer -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden">
+   <div class="absolute inset-0 bg-black bg-opacity-40" onclick="toggleCart()"></div>
+   <div class="absolute right-0 top-0 h-full w-full max-w-md p-6 overflow-auto" style="background: #faf7f2;">
+    <div class="flex items-center justify-between mb-8">
+     <h2 class="font-heading text-2xl" style="color: #2d2a26;">Your Bag</h2><button onclick="toggleCart()" class="p-2 hover:opacity-70 transition"><i data-lucide="x" style="width:22px;height:22px;color:#2d2a26;"></i></button>
+    </div>
+    <div id="cart-items" class="space-y-4"></div>
+    <div id="cart-empty" class="text-center py-16"><i data-lucide="shopping-bag" style="width:48px;height:48px;color:#c4a484;margin:0 auto 16px;display:block;"></i>
+     <p class="text-sm font-light" style="color: #7a756d;">Your bag is empty</p>
+    </div>
+    <div id="cart-footer" class="hidden border-t mt-6 pt-6" style="border-color: #e8ddd0;">
+     <div class="flex justify-between mb-4"><span class="text-sm" style="color: #7a756d;">Subtotal</span> <span id="cart-total" class="font-heading text-lg" style="color: #2d2a26;">$0</span>
+     </div><button class="w-full py-4 rounded-full text-sm tracking-widest uppercase text-white btn-primary" style="background: #2d2a26;">Checkout — Demo</button>
+    </div>
+   </div>
+  </div><!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full text-sm z-50 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none" style="background: #2d2a26; color: #faf7f2;"></div>
+  <script>
+const products = [
+  { id: 1, name: "Terra Flow Mat", price: 89, cat: "Mats", color: "#d4c5b3", desc: "Natural rubber, 5mm" },
+  { id: 2, name: "Horizon Leggings", price: 64, cat: "Apparel", color: "#c4a484", desc: "Recycled nylon blend" },
+  { id: 3, name: "Cork Yoga Block", price: 28, cat: "Accessories", color: "#e8ddd0", desc: "Sustainably harvested" },
+  { id: 4, name: "Linen Strap Set", price: 22, cat: "Accessories", color: "#bfae96", desc: "Organic linen, 2-pack" }
+];
+
+let cart = [];
+
+function renderProducts() {
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card fade-up group cursor-pointer">
+      <div class="rounded-2xl overflow-hidden mb-4 relative" style="aspect-ratio:3/4; background:${p.color};">
+        <div class="product-img absolute inset-0 flex items-center justify-center">
+          <svg width="80" height="80" viewBox="0 0 80 80" opacity="0.3">
+            <circle cx="40" cy="40" r="30" stroke="#2d2a26" stroke-width="1.5" fill="none"/>
+            <circle cx="40" cy="40" r="15" stroke="#2d2a26" stroke-width="1" fill="none"/>
+          </svg>
+        </div>
+        <button onclick="addToCart(${p.id})" class="absolute bottom-4 left-4 right-4 py-3 rounded-full text-xs tracking-widest uppercase text-center opacity-0 group-hover:opacity-100 transition-all duration-300" style="background:#2d2a26;color:#faf7f2;">Add to Bag</button>
+      </div>
+      <p class="text-xs tracking-widest uppercase mb-1" style="color:#c4a484;">${p.cat}</p>
+      <h3 class="font-heading text-lg mb-1" style="color:#2d2a26;">${p.name}</h3>
+      <p class="text-xs font-light mb-2" style="color:#7a756d;">${p.desc}</p>
+      <p class="font-heading text-lg" style="color:#2d2a26;">$${p.price}</p>
+    </div>
+  `).join('');
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCart();
+  showToast(`${p.name} added to bag`);
+}
+
+function updateCart() {
+  const countEl = document.getElementById('cart-count');
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  countEl.textContent = total;
+  countEl.style.display = total > 0 ? 'flex' : 'none';
+
+  const itemsEl = document.getElementById('cart-items');
+  const emptyEl = document.getElementById('cart-empty');
+  const footerEl = document.getElementById('cart-footer');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '';
+    emptyEl.classList.remove('hidden');
+    footerEl.classList.add('hidden');
+    return;
+  }
+  emptyEl.classList.add('hidden');
+  footerEl.classList.remove('hidden');
+
+  itemsEl.innerHTML = cart.map(i => `
+    <div class="flex items-center gap-4 p-3 rounded-xl" style="background:#f3ede4;">
+      <div class="w-16 h-16 rounded-lg flex-shrink-0" style="background:${i.color};"></div>
+      <div class="flex-1 min-w-0">
+        <p class="font-heading text-sm truncate" style="color:#2d2a26;">${i.name}</p>
+        <p class="text-xs font-light" style="color:#7a756d;">Qty: ${i.qty} · $${i.price * i.qty}</p>
+      </div>
+      <button onclick="removeFromCart(${i.id})" class="p-1 hover:opacity-70 transition"><i data-lucide="x" style="width:16px;height:16px;color:#7a756d;"></i></button>
+    </div>
+  `).join('');
+  lucide.createIcons();
+
+  document.getElementById('cart-total').textContent = '$' + cart.reduce((s, i) => s + i.price * i.qty, 0);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function toggleCart() {
+  const overlay = document.getElementById('cart-overlay');
+  overlay.classList.toggle('hidden');
+}
+
+function toggleMobileMenu() {
+  document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(16px)'; }, 2000);
+}
+
+function handleSubscribe(e) {
+  e.preventDefault();
+  const msg = document.getElementById('subscribe-msg');
+  msg.textContent = 'Namaste 🙏 You\'re on the list!';
+  msg.classList.remove('hidden');
+  e.target.reset();
+}
+
+// Default config
+const defaultConfig = {
+  background_color: '#faf7f2',
+  surface_color: '#e8ddd0',
+  text_color: '#2d2a26',
+  primary_action_color: '#c4a484',
+  secondary_action_color: '#7a756d',
+  font_family: 'Cormorant Garamond',
+  font_size: 16,
+  shop_name: 'Sūrya Studio',
+  hero_heading: 'Elevate Your Practice',
+  hero_subtext: 'Curated yoga essentials crafted from sustainable materials — designed for flow, built to last.',
+  cta_text: 'Shop Now'
+};
+
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const bg = config.background_color || defaultConfig.background_color;
+    const surface = config.surface_color || defaultConfig.surface_color;
+    const text = config.text_color || defaultConfig.text_color;
+    const primary = config.primary_action_color || defaultConfig.primary_action_color;
+    const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+    const font = config.font_family || defaultConfig.font_family;
+    const size = config.font_size || defaultConfig.font_size;
+
+    document.body.style.backgroundColor = bg;
+    document.querySelectorAll('.font-heading').forEach(el => {
+      el.style.fontFamily = `${font}, serif`;
+    });
+    document.querySelectorAll('.font-body, body').forEach(el => {
+      el.style.fontSize = `${size}px`;
+    });
+
+    // Text content
+    const shopName = config.shop_name || defaultConfig.shop_name;
+    document.getElementById('nav-shop-name').textContent = shopName;
+    document.getElementById('footer-shop-name').textContent = shopName;
+    document.getElementById('hero-heading').innerHTML = (config.hero_heading || defaultConfig.hero_heading).replace(/\n/g, '<br>');
+    document.getElementById('hero-subtext').textContent = config.hero_subtext || defaultConfig.hero_subtext;
+    document.getElementById('cta-button').textContent = config.cta_text || defaultConfig.cta_text;
+
+    // Colors
+    document.getElementById('nav-shop-name').style.color = text;
+    document.getElementById('hero-heading').style.color = text;
+    document.getElementById('hero-subtext').style.color = secondary;
+    document.getElementById('cta-button').style.background = text;
+    document.getElementById('cta-button').style.color = bg;
+
+    document.querySelectorAll('[style*="color: #c4a484"], [style*="color:#c4a484"]').forEach(el => {
+      el.style.color = primary;
+    });
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+      { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+    fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['shop_name', config.shop_name || defaultConfig.shop_name],
+    ['hero_heading', config.hero_heading || defaultConfig.hero_heading],
+    ['hero_subtext', config.hero_subtext || defaultConfig.hero_subtext],
+    ['cta_text', config.cta_text || defaultConfig.cta_text]
+  ])
+});
+
+renderProducts();
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e52fcc4c1e95544',t:'MTc3NDk5ODIwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e52fcc4c1e95544',t:'MTc3NDk5ODIwNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
